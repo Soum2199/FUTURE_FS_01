@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+<style type="text/css" media="all">
+      :root{
+  --text: black;
+  --screen: white;
+  --title: #AC45C6;
+}
+
+.dark{
+  --text: white;
+  --screen: black;
+  --title: #0CE128;
+}
+
+body{
+  padding: 2px;
+  text-align: center;
+  color:  var(--text);
+  background-color:  var(--screen);
+}
+
+.title {
+	color: var(--title);
+	text-shadow: -1px 2px 26px var(--text);
+}
+
+h6{
+  cursor: pointer;
+  color: var(--text);
+}
+
+    </style>
+  </head>
+  <body>
+    <h6>&#9658;</h6>
+      <h1 class="title">Hello World! </h1>
+      <br />
+      <p id="currentTime"></p>
+      <script>
+
+function showTime() {
+	document.getElementById('currentTime').innerHTML = new Date().toString();
+// 	toUTCString(); shows the gmt+0 time
+// toString();  shows the indian time, i.e. gmt+05.30
+
+}
+showTime();
+setInterval(function () {
+	showTime();
+}, 1000);
+
+const h6 = document.querySelector("h6")
+
+h6.addEventListener("click", function(){
+  document.body.classList.toggle("dark")
+  h6.classList.toggle("dark")
+})
+
+//  addEventListener is used to listen to the events, such as performing the click events, 
+// classlist  vs classList
+
+</script>
+  </body>
+</html>
